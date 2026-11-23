@@ -17,11 +17,20 @@ fork-linux/
 ---
 ## Funções
 
-###
+### nav organizar
+nav organizar
+Inspeciona o diretório atual utilizando opendir() e readdir() para avaliar se a pasta apresenta sinais de desorganização (como arquivos sem extensão ou arquivos soltos de determinados tipos, como .py e .txt) e exibe os itens agrupados/ordenados por tipo ou extensão na saída do terminal, utilizando manipulação de strings como strchr() e strstr().
 
-###
+### nav fantasma
+arre o diretório atual e exibe exclusivamente os arquivos e pastas ocultos (aqueles cujo nome começa com ., como .gitignore ou .env). Caso nenhum item oculto seja encontrado, exibe uma mensagem informando que não há arquivos ocultos no diretório.
 
-###
+### nav conflito
+
+Analisa os nomes dos itens no diretório atual em busca de padrões que costumam causar problemas em scripts, comandos no terminal ou portabilidade entre sistemas de arquivos, tais como nomes com espaços, acentos ou caracteres especiais (fora do padrão ASCII simples) e arquivos com o mesmo nome diferindo apenas por letras maiúsculas e minúsculas (ex.: Nota.txt e nota.txt).
+
+### nav esquecido
+
+Verifica os itens do diretório atual usando metadados do sistema de arquivos (stat() / <sys/stat.h>) para identificar arquivos que não são modificados ou utilizados há um longo período de tempo em relação à data atual.
 
 
 ---
