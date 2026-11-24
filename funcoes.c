@@ -3,7 +3,6 @@
 #include "nav.h"
 
 
-
 //nav organizar: olha a pasta atual com opendir/readdir e aponta e verifica se esta bagunçado e ordena por ordem do tipo do arquivo na hora — por exemplo, lista só arquivos que não têm extensão (sem . no nome) ou que estão soltos com nomes tipo .py, .txt. Bem direto com strchr() e strstr().
 
 //nav fantasma: olha na pasta atual e imprime só os arquivos ocultos, caso não tenha, imprimira a mensagem.
