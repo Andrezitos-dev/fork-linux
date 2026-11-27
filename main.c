@@ -13,7 +13,7 @@ int main(int argc, char *argvr[]){
     if(argc == 2 && strcmp(argvr[1], "-o") == 0){
         organizar(); //Função 01 -o
     }
-    if(argc == 2 && strcmp(argvr[1], "-f") == 0){
+    else if(argc == 2 && strcmp(argvr[1], "-f") == 0){
         
         fantasma(); //Função 02 -f
     }
