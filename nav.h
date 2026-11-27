@@ -4,6 +4,7 @@
 #include <unistd.h>
 
 //Função 01: nav organizar
+void organizar(void);
 
 //Função 02: nav fantasma
 void fantasma(void);
