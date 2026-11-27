@@ -5,6 +5,7 @@
 #include <ctype.h>
 #include <time.h>
 #include <unistd.h>
+#include <sys/stat.h> 
 
 #include "nav.h"
 
@@ -334,7 +335,117 @@ void fantasma(void){
     }
 
 }
+void esquecido(int limite_dias){
 
+    // nav esquecido: detecta arquivos que não têm sido utilizados por um longo período.
 
+    DIR *diretorio;
+    struct dirent *arquivo;
+    struct stat info;
 
-//nav esquecido: detecta arquivos que não tem sido utilizado por um longo périodo de tempo.
+    // Vetor de structs para guardar os dados de cada arquivo esquecido.
+    struct {
+        char nome[256];
+        int dias;
+        long tamanho;
+    } esquecidos[1000], aux;
+
+    int total = 0;
+    int parcial = 0;
+    time_t agora = time(NULL);
+
+    // PASSO 2: abrir a pasta
+    diretorio = opendir(".");
+
+    if(diretorio != NULL){
+
+        // PASSO 3: percorrer todos os itens da pasta
+        while((arquivo = readdir(diretorio)) != NULL){
+
+            // Ignora arquivos ocultos
+            if(arquivo->d_name[0] == '.'){
+                continue;
+            }
+
+            // Pega as informações do arquivo
+            if(stat(arquivo->d_name, &info) != 0){
+                printf("Nao foi possivel analisar: %s\n", arquivo->d_name);
+                parcial = 1;
+                continue;
+            }
+
+            // Verifica se é um arquivo comum
+            if(!S_ISREG(info.st_mode)){
+                continue;
+            }
+
+            // PASSO 4: calcular a idade do arquivo
+            int dias = (agora - info.st_mtime) / 86400;
+
+            // PASSO 5: guardar os arquivos esquecidos
+            if(dias >= limite_dias){
+
+                if(total == 1000){
+                    printf("Limite de 1000 arquivos atingido.\n");
+                    parcial = 1;
+                    break;
+                }
+
+                if(strlen(arquivo->d_name) >= sizeof(esquecidos[total].nome)){
+                    printf("Nome muito longo: %s\n", arquivo->d_name);
+                    parcial = 1;
+                    continue;
+                }
+
+                strcpy(esquecidos[total].nome, arquivo->d_name);
+                esquecidos[total].dias = dias;
+                esquecidos[total].tamanho = (long)info.st_size;
+
+                total++;
+            }
+        }
+
+        // Fecha o diretório
+        closedir(diretorio);
+
+        // PASSO 6: ordenar do mais antigo para o mais novo
+        for(int i = 0; i < total - 1; i++){
+            for(int j = i + 1; j < total; j++){
+
+                if(esquecidos[i].dias < esquecidos[j].dias){
+
+                    aux = esquecidos[i];
+                    esquecidos[i] = esquecidos[j];
+                    esquecidos[j] = aux;
+                }
+            }
+        }
+
+        // PASSO 7: mostrar o resultado
+        if(total == 0){
+
+            printf("Nenhum arquivo esquecido (sem modificacao ha %d dia(s) ou mais).\n", limite_dias);
+
+        }else{
+
+            printf("Arquivos sem modificacao ha %d dia(s) ou mais:\n\n", limite_dias);
+
+            for(int i = 0; i < total; i++){
+                printf("%5d dias  %10ld bytes  %s\n",
+                    esquecidos[i].dias,
+                    esquecidos[i].tamanho,
+                    esquecidos[i].nome);
+            }
+
+            printf("\nTotal de arquivos esquecidos: %d\n", total);
+        }
+
+        if(parcial == 1){
+            printf("Analise parcial do diretorio.\n");
+        }
+
+    }else{
+
+        printf("Nao foi possivel abrir o diretorio.\n");
+    }
+}

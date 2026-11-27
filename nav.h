@@ -14,4 +14,4 @@ void conflito(void);
 void mostrar_historico_conflito(void);
 
 //Função 04: nav esquecido
-
+void esquecido(int limite_dias);
