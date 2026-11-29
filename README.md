@@ -24,7 +24,7 @@ fork-linux/
 Inspeciona o diretório atual utilizando opendir() e readdir() para avaliar se a pasta apresenta sinais de desorganização (como arquivos sem extensão ou arquivos soltos de determinados tipos, como .py e .txt) e exibe os itens agrupados/ordenados por tipo ou extensão na saída do terminal, utilizando manipulação de strings como strchr() e strstr().
 
 ### - nav -f
-arre o diretório atual e exibe exclusivamente os arquivos e pastas ocultos (aqueles cujo nome começa com ., como .gitignore ou .env). Caso nenhum item oculto seja encontrado, exibe uma mensagem informando que não há arquivos ocultos no diretório.
+Varre o diretório atual e exibe exclusivamente os arquivos e pastas ocultos (aqueles cujo nome começa com ., como .gitignore ou .env). Caso nenhum item oculto seja encontrado, exibe uma mensagem informando que não há arquivos ocultos no diretório.
 
 ### - nav -c
 
@@ -110,3 +110,5 @@ cp nav ~/.local/bin/
 ```
 
 **Pronto!** Agora o NAV pode ser executado de qualquer diretório do terminal.
+
+Vídeo: https://youtu.be/P90J6ej510o?is=xq05IHMjk7hXWeYh
